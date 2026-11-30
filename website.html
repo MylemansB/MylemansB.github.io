@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: page title and description (shown in browser tabs and search results) -->
+<title>Bram Mylemans — CV</title>
+<meta name="description" content="One-line description of you and your research.">
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f3f1ec; --card: #ffffff; --fg: #1d1f21; --muted: #5f6368;
+    --line: #e3e0d8; --accent: #1f6f78; --accent-soft: #e2eff0;
+    --side: 290px; --maxw: 1080px;   /* max width of the main column */
+    /* research topic colours: theme1 blue, theme2 orange, theme3 green, other grey */
+    --t1: #2f6db5; --t2: #d9731a; --t3: #2e8b57; --t0: #8a8f94;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141618; --panel: #1a1d20; --card: #1e2124; --fg: #e6e6e3; --muted: #9aa0a6;
+            --line: #2c3034; --accent: #6cc3cc; --accent-soft: #1d2d2f;
+            --t1: #6ea8e6; --t2: #f0a050; --t3: #5cc08a; --t0: #9aa0a6; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans, button { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Layout ---------- */
+  .layout { display: grid; grid-template-columns: var(--side) 1fr; min-height: 100vh; }
+
+  aside {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: var(--panel); border-right: 1px solid var(--line);
+    padding: 2.2rem 1.75rem 1rem; display: flex; flex-direction: column; gap: 1.1rem;
+  }
+  .portrait {
+    width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--line); display: block;
+  }
+  aside h1 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 .35rem; font-weight: 600; }
+  aside .role { font-size: .88rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  .links { display: flex; flex-direction: column; gap: .4rem; font-size: .88rem; }
+  .links a { color: var(--fg); display: flex; align-items: center; gap: .55rem; }
+  .links a:hover { color: var(--accent); text-decoration: none; }
+  .links svg { width: 16px; height: 16px; flex: none; fill: currentColor; opacity: .75; }
+
+  aside nav { display: flex; flex-direction: column; gap: .1rem; font-size: .88rem;
+              border-top: 1px solid var(--line); padding-top: .9rem;
+              overflow-y: auto; min-height: 0; flex: 1; }   /* scrolls on short screens */
+  aside nav a { display: block; cursor: pointer; color: var(--muted);
+                padding: .3rem .6rem; border-radius: 6px; border-left: 2px solid transparent; }
+  aside nav a:hover { color: var(--fg); text-decoration: none; background: var(--accent-soft); }
+  aside nav a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+
+  /* Shorter screens: shrink the sidebar header so all links stay visible */
+  @media (min-width: 861px) and (max-height: 820px) {
+    aside { padding-top: 1.5rem; gap: .8rem; }
+    .portrait { width: 96px; height: 96px; }
+    aside h1 { font-size: 1.35rem; }
+    aside .role { font-size: .82rem; }
+    .links { font-size: .84rem; gap: .3rem; }
+    aside nav { font-size: .85rem; padding-top: .7rem; }
+    aside nav a { padding: .22rem .6rem; }
+  }
+  @media (min-width: 861px) and (max-height: 680px) {
+    .portrait { width: 72px; height: 72px; }
+    aside .role { display: none; }
+  }
+
+  main { padding: 2.5rem 3.5rem 4rem; max-width: calc(var(--maxw) + 7rem); width: 100%;
+         margin: 0 auto; }   /* centred in the space right of the sidebar */
+
+  /* ---------- Mobile: sidebar becomes a header ---------- */
+  @media (max-width: 860px) {
+    .layout { display: block; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
+            padding: 1.8rem 1.25rem 1rem; }
+    .portrait { width: 104px; height: 104px; }
+    .links { flex-direction: row; flex-wrap: wrap; gap: .4rem 1rem; }
+    aside nav { flex-direction: row; overflow-x: auto; white-space: nowrap; gap: .2rem;
+                position: sticky; top: 0; }
+    aside nav a { border-left: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+    aside nav a.active { border-bottom-color: var(--accent); background: none; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 0 0 2.6rem; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--accent);
+       margin: 0 0 1.2rem; font-weight: 600; }
+  h3 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  .lede { font-size: 1.12rem; margin: 0; }
+
+  /* Dated entries with a timeline (line + dot between date and content) */
+  .entry { position: relative; display: grid; grid-template-columns: 9.5rem 1fr; gap: .2rem 2.6rem;
+           padding-bottom: 1.3rem; }
+  .entry::before { /* timeline line, runs down to the next entry */
+    content: ""; position: absolute; left: calc(9.5rem + 1.3rem); top: .55rem; bottom: -.55rem;
+    width: 1px; background: var(--line);
+  }
+  .entry:last-child::before { bottom: auto; height: 0; }
+  .entry::after { /* timeline dot */
+    content: ""; position: absolute; left: calc(9.5rem + 1.3rem - 5px); top: .4rem;
+    width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .entry .when { color: var(--muted); font-size: .85rem; padding-top: .15rem; text-align: right; }
+  .entry .where { color: var(--muted); font-size: .95rem; }
+  .entry p { margin: .3rem 0 0; }
+  @media (max-width: 600px) {
+    .entry { grid-template-columns: 1fr; padding-left: 1.4rem; }
+    .entry::before { left: .3rem; }
+    .entry::after { left: calc(.3rem - 5px); }
+    .entry .when { text-align: left; }
+  }
+
+  /* ---------- Research cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+          display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+  .card-img { aspect-ratio: 1 / 1; background: linear-gradient(135deg, var(--accent-soft), var(--line)); }
+  .card-img { position: relative; }
+  .card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: .8rem; display: block;
+                  filter: drop-shadow(0 2px 4px rgba(0,0,0,.08)); }
+  .card-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+  .card-body p { margin: 0; font-size: .95rem; }
+  .card-body .more { margin-top: auto; font-size: .82rem; padding-top: .3rem;
+                     display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+
+  /* ---------- Publications ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .6rem; }
+  .filters button {
+    font-size: .82rem; padding: .35rem .85rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--fg);
+  }
+  .filters button:hover { border-color: var(--accent); color: var(--accent); }
+  .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .pub-meta { font-size: .82rem; color: var(--muted); margin: 0 0 1.6rem; }
+  .filter-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+                  align-self: center; width: 3.2rem; }
+  #pdb-filters .filter-label { display: none; }
+
+  .year-group { position: relative; padding-left: 4.6rem; margin-bottom: .6rem; }
+  .year-group::before { /* timeline line */
+    content: ""; position: absolute; left: 3.05rem; top: .55rem; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .year-label {
+    position: absolute; left: 0; top: 0; width: 2.3rem; text-align: right;
+    font-size: .85rem; font-weight: 600; color: var(--accent);
+  }
+  .year-group::after { /* timeline dot */
+    content: ""; position: absolute; left: calc(3.05rem - 5px); top: .4rem;
+    width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .pub { margin: 0 0 1.25rem; }
+  .pub .title { font-weight: 600; color: var(--fg); }
+  a.title:hover { color: var(--accent); }
+  .pub .authors { font-size: .92rem; color: var(--muted); }
+  .pub .authors b { color: var(--fg); }
+  .pub .venue { font-size: .92rem; }
+  .pub .title { display: inline; }
+  .pub .summary { font-size: .95rem; margin: .4rem 0 0; padding: .55rem .8rem;
+                  background: var(--accent-soft); border-radius: 8px; }
+  .tags { display: inline-flex; gap: .3rem; margin-left: .4rem; vertical-align: 2px; }
+  .tag { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; padding: .05rem .45rem;
+         border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.selected { border-color: var(--accent); color: var(--accent); }
+  .pub[hidden], .year-group[hidden] { display: none; }
+  @media (max-width: 600px) {
+    .year-group { padding-left: 1.4rem; }
+    .year-group::before { left: .3rem; }
+    .year-label { position: static; display: block; text-align: left; margin: 0 0 .6rem -1.4rem; width: auto; }
+    .year-group::after { display: none; }
+  }
+
+
+  /* ---------- PDB structures ---------- */
+  .pdb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; }
+  .pdb-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+              color: var(--fg); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .pdb-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.07); text-decoration: none; }
+  .pdb-img { aspect-ratio: 1 / 1; background: linear-gradient(135deg, var(--accent-soft), var(--line));
+             display: flex; align-items: center; justify-content: center; }
+  .pdb-img img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+  .pdb-img span { font: 600 1.25rem system-ui, sans-serif; color: var(--accent); letter-spacing: .05em; }
+  .pdb-body { padding: .55rem .7rem .6rem; display: flex; flex-direction: column; gap: .15rem; flex: 1; }
+  .pdb-id { font-size: .82rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+  .pdb-title { font-size: .78rem; line-height: 1.3;
+               display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pdb-meta { font-size: .72rem; color: var(--muted); margin-top: auto; padding-top: .15rem; }
+  .pdb-note { font-size: .82rem; color: var(--muted); font-style: italic; }
+  .pdb-card[hidden] { display: none; }
+  #pdb-grid .year-group .pdb-grid { margin-bottom: 1.4rem; }
+  .filters button[hidden] { display: none; }
+
+
+  /* ---------- Research topic colours ---------- */
+  [data-theme="theme1"], [data-topic="theme1"], [data-pdb-filter="theme1"] { --tc: var(--t1); }
+  [data-theme="theme2"], [data-topic="theme2"], [data-pdb-filter="theme2"] { --tc: var(--t2); }
+  [data-theme="theme3"], [data-topic="theme3"], [data-pdb-filter="theme3"] { --tc: var(--t3); }
+  [data-theme="other"],  [data-topic="other"],  [data-pdb-filter="other"]  { --tc: var(--t0); }
+  /* research cards */
+  .card[data-theme] { border-top: 4px solid var(--tc); }
+  .card[data-theme] .card-img { background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 22%, var(--card)), var(--line)); }
+  .card[data-theme] h3 { color: var(--tc); }
+  .card[data-theme] .more a { color: var(--tc); }
+  /* topic filter buttons */
+  .filters button[data-topic]:not([data-topic="all"])::before,
+  .filters button[data-pdb-filter]:not([data-pdb-filter="all"])::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--tc); margin-right: .4rem; vertical-align: 1px;
+  }
+  .filters button[data-topic]:not([data-topic="all"]):hover,
+  .filters button[data-pdb-filter]:not([data-pdb-filter="all"]):hover { border-color: var(--tc); color: var(--tc); }
+  .filters button[data-topic]:not([data-topic="all"])[aria-pressed="true"],
+  .filters button[data-pdb-filter]:not([data-pdb-filter="all"])[aria-pressed="true"] {
+    background: var(--tc); border-color: var(--tc); color: #fff;
+  }
+  .filters button[data-topic]:not([data-topic="all"])[aria-pressed="true"]::before,
+  .filters button[data-pdb-filter]:not([data-pdb-filter="all"])[aria-pressed="true"]::before { background: #fff; }
+  /* topic dots next to publication titles */
+  .topic-dots { display: inline-flex; gap: .25rem; margin-left: .45rem; vertical-align: 1px; }
+  .topic-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tc); display: inline-block; }
+  /* structure cards */
+  .pdb-card { border-radius: 8px; }
+  .pdb-card[data-theme] { border-top: 3px solid var(--tc); }
+  .pdb-card[data-theme] .pdb-id { color: var(--tc); }
+  .pdb-card[data-theme] .pdb-img { background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 22%, var(--card)), var(--line)); }
+  .pdb-card[data-theme] .pdb-img span { color: var(--tc); }
+
+  /* ---------- Supervision counts ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 560px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+  .stat-num { font-size: 2.2rem; line-height: 1; font-weight: 600; color: var(--accent); }
+  .stat-label { font-size: .82rem; color: var(--muted); }
+  @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+
+  /* ---------- Collaborations ---------- */
+  .network { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.6rem; }
+  .network h3 { font-size: .9rem; color: var(--muted); margin-bottom: .4rem; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { margin-bottom: .55rem; font-size: .95rem; }
+
+  /* ---------- Justified text ----------
+     Multi-line text is justified; the last line (and any single-line text)
+     stays left-aligned. Hyphenation keeps word spacing even on narrow screens. */
+  .lede, #about p, .card-body p, .entry p, .pub .summary, .pub .authors, .pdb-note {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+  }
+  #about p { margin: 0 0 .9rem; }
+  #about p:last-child { margin-bottom: 0; }
+
+  /* ---------- Country flags ---------- */
+  .flag { display: inline-block; width: 1.15em; height: .8em; margin-left: .35em; vertical-align: -.05em;
+          border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.12); line-height: 0; }
+  .flag svg { width: 100%; height: 100%; display: block; }
+  .name-flag { width: .8em; height: .55em; margin-left: .4em; vertical-align: .08em; }
+
+  footer { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+
+  @media print {
+    .layout { display: block; }
+    aside { position: static; height: auto; border: 0; background: none; padding: 0 0 1rem; }
+    aside nav, .filters, .pub-meta, .cards, .pdb-img { display: none; }
+    .card[data-theme], .pdb-card[data-theme] { border-top-width: 1px; }
+    .pdb-card[hidden] { display: flex; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    main { padding: 0; }
+    .pub[hidden], .year-group[hidden] { display: block; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside>
+    <!-- Photo: keep profile_photo.jpeg in the same folder as this file -->
+    <img class="portrait" src="profile_photo.jpeg" alt="Portrait of Bram Mylemans" width="128" height="128">
+    <div>
+      <h1>Bram Mylemans<span class="flag name-flag" title="Belgium" role="img" aria-label="Belgian flag"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#000"/><rect x="1" width="1" height="2" fill="#fdda24"/><rect x="2" width="1" height="2" fill="#ef3340"/></svg></span></h1>
+      <p class="role sans">Postdoctoral Researcher<br>NNF Center for Protein Design, University of Copenhagen</p>
+    </div>
+
+    <!-- Delete any link you don't use -->
+    <div class="links sans">
+      <a href="https://scholar.google.com/citations?user=KpZHIwgAAAAJ&hl=en">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>
+        Google Scholar</a>
+      <a href="https://orcid.org/0000-0003-3842-2308">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM8.1 17.5H6.6V7.4h1.5zm-.75-11.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3.3 1.2h4.05c3.85 0 5.55 2.75 5.55 5.05 0 2.5-1.95 5.05-5.53 5.05h-4.07zm1.5 1.35v7.4h2.4c3.43 0 4.2-2.6 4.2-3.7 0-1.8-1.15-3.7-4.27-3.7z"/></svg>
+        ORCID</a>
+      <a href="https://www.linkedin.com/in/bram-mylemans-7b7982183">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn</a>
+      <a href="https://github.com/MylemansB">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+        GitHub</a>
+    </div>
+
+    <!-- Remove a link here if you delete its section -->
+    <nav class="sans" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#structures">Structures</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#talks">Talks &amp; Awards</a>
+      <a href="#grants">Grants</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#supervision">Supervision</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <h2 class="sans">About</h2>
+      <p class="lede"><b>I combine protein design and structural biology to understand and engineer ubiquitin-like modifications and their role in cellular regulation. </b></p>
+
+      <p>During my PhD at KU Leuven, I designed symmetric β-propeller proteins and validated the designs by X-ray crystallography and biophysical characterisation. I then moved to the Woolfson lab at the University of Bristol to design a protein-based PROTAC, in collaboration with the Wilson lab at the University of Birmingham and the Itzhaki lab at the University of Cambridge. Using motif scaffolding alongside deep-learning methods, I grafted two binding sites onto a single coiled-coil scaffold: one for BCL-x<sub>L</sub>, an anti-apoptotic cancer target, and one for KLHL20, a Kelch-repeat β-propeller that serves as a CUL3 substrate adaptor — bringing me back to the fold I had spent my PhD designing. The resulting bifunctional binders deplete BCL-x<sub>L</sub> in cancer cells and induce apoptosis. Alongside this, I managed the group's X-ray diffraction efforts, which led to several joint publications.</p>
+
+      <p>In 2025, I moved to the University of Copenhagen to help establish the Novo Nordisk Foundation Center for Protein Design, where I am building on the PROTAC work to design proteins that probe and rewire ubiquitin-like signalling in cells.</p>
+    </section>
+
+    <!-- ================= RESEARCH CARDS =================
+         One <article class="card"> per theme. Put images in the repo
+         (research_project_1.png, _2, _3). Until an image exists, a soft gradient shows instead. -->
+    <section id="research">
+      <h2 class="sans">Research</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-img"><img src="research_project_1.png" alt="Image for research theme 1" onerror="this.remove()"></div>
+          <div class="card-body">
+            <h3>Protein Degrader Design</h3>
+            <p>Designing protein binders against E3 ubiquitin ligases and targets of interest using motif-scaffolding and diffusion-based approaches.</p>
+            <div class="more sans"><a href="#publications" data-filter="theme1">Related papers →</a><a href="#structures" data-pdb-filter="theme1">Related structures →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="research_project_2.png" alt="Image for research theme 2" onerror="this.remove()"></div>
+          <div class="card-body">
+            <h3>Rational Coiled-Coil Design</h3>
+            <p>Designing coiled-coil peptides and proteins with various topologies and using them as scaffolds for protein binding.</p>
+            <div class="more sans"><a href="#publications" data-filter="theme2">Related papers →</a><a href="#structures" data-pdb-filter="theme2">Related structures →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="research_project_3.png" alt="Image for research theme 3" onerror="this.remove()"></div>
+          <div class="card-body">
+            <h3>&beta;-fold Design</h3>
+            <p>Designing symmetric &beta;-propeller proteins and studying their stability and folding.</p>
+            <div class="more sans"><a href="#publications" data-filter="theme3">Related papers →</a><a href="#structures" data-pdb-filter="theme3">Related structures →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS =================
+         Add one <article class="pub"> per paper, in any order — the page sorts
+         them by year and draws the timeline for you.
+           data-year  = publication year
+           data-tags  = space-separated tags used by the filter buttons:
+                        selected  first  corresponding  preprint  theme1  theme2  theme3
+         Papers tagged "selected" show their summary box.
+         Wrap your own name in <b>…</b>. -->
+    <section id="publications">
+      <h2 class="sans">Publications</h2>
+
+      <!-- Filter buttons: data-filter must match a tag used above. Rename labels freely. -->
+      <div class="filters sans" id="pub-filters" role="group" aria-label="Filter publications by type">
+        <span class="filter-label">Type</span>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="selected" aria-pressed="false">Selected</button>
+        <button type="button" data-filter="first" aria-pressed="false">First author</button>
+        <button type="button" data-filter="corresponding" aria-pressed="false">Corresponding</button>
+        <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
+      </div>
+      <!-- Topic buttons: data-topic must match a theme tag (theme1, theme2, theme3) or "other". -->
+      <div class="filters sans" id="pub-topics" role="group" aria-label="Filter publications by topic">
+        <span class="filter-label">Topic</span>
+        <button type="button" data-topic="all" aria-pressed="true">All</button>
+        <button type="button" data-topic="theme1" aria-pressed="false">Protein Degrader Design</button>
+        <button type="button" data-topic="theme2" aria-pressed="false">Coiled-Coil Design</button>
+        <button type="button" data-topic="theme3" aria-pressed="false">&beta;-fold Design</button>
+        <button type="button" data-topic="other" aria-pressed="false">Other</button>
+      </div>
+      <p class="pub-meta sans"><span id="pub-count"></span> · * shared first author · # corresponding author</p>
+
+      <div id="pub-list"></div>
+
+      <!-- ===== PASTE YOUR PUBLICATIONS BETWEEN THE TWO LINES BELOW =====
+           Paste your list as plain text, just like in your CV:
+             • A line containing "Selected publications" starts the selected papers.
+             • A line containing "Other publications" starts the rest.
+             • Each paper starts with a bullet (● or - ). Any lines under it
+               (without a bullet) become its summary box.
+           The page then automatically:
+             • bolds your name and puts each paper under its year (from "(YYYY)")
+             • links the title to a DOI/URL if the citation contains one
+             • tags first-author (your name first or with *), corresponding (#),
+               preprint (bioRxiv / In review) and research themes (see THEMES
+               in the script at the bottom of the page); papers matching no theme go under "Other".
+           Don't type the characters  </script>  inside this block. -->
+      <script type="text/plain" id="pub-source">
+Selected publications:
+● Mylemans, B., Korona, B., Acevedo-Jake, A.M., MacRae, A., Edwards, T.A., Huang, D.T., Wilson, A.J.#, Itzhaki, L.S.#, Woolfson, D.N.# (2026) De novo designed bifunctional proteins for targeted protein degradation, JACS  148 (32): 34311–34319. https://pubs.acs.org/jacsat/article/148/32/34311/5245217
+This work describes the first de novo designed, protein-based PROTAC. By grafting two binding motifs onto a single rigid scaffold, we generated a bifunctional protein that drives degradation of BCL-xL and induces apoptosis. The two binding sites were characterised in depth, including an experimental structure for one of them, using a bespoke motif-grafting design pipeline developed for this purpose. We further interrogated specificity for one of the targets and introduced an AlphaFold2-based filtering step that improves it.
+
+● Katherine I. Albanese*, K.I,  Joel J. Chubb J.J.*,  Gutierrez-Rus, L.I.*,  Leng, X.*,  Kurgan, K.W.*, Mylemans, B.*, Ożga, K.*, Petrenas, R.*,  Romanyuk, A.V.*, Acevedo-Jake, A.M., Roca-Martinez, J., Cross,  S.J., Anderson, R.J.L,  Clayden, J.,  Leggett, G.J., McManus, J.J., Oliver, T.A.A.,  Orengo, C.A., Scrutton, N.S., Wilson, A.J., Boyle, A.L., Woolfson, D.N.#, (2026) Expanding all-α-helical protein space through rational computational design, BioRxiv, https://doi.org/10.64898/2026.07.03.736327
+This work describes a joint-lab effort to build and functionalise a new class of coiled-coil-based protein scaffolds. Drawing on design principles established for oligomeric coiled-coil peptides, we developed a protocol that combines these assemblies in near-arbitrary arrangements and links them with designed loops to yield single-chain proteins. Beyond conceptual input, I contributed to the structural characterisation and to the design of multiple protein-binding sites on these scaffolds — used both to bring two proteins into proximity and to direct a scaffold dual-functionalised with a fluorophore-binding site to a cellular target of interest.
+
+● Mylemans, B*., Laier, I.*, Kamata, K., Akashi, S., Noguchi, H., Tame, J.R.H. and Voet, A.R.D.# (2021), Structural plasticity of a designer protein sheds light on β‐propeller protein evolution. FEBS J. 288 (2), 530-545 https://febs.onlinelibrary.wiley.com/doi/abs/10.1111/febs.15347
+This work describes the design of a β-propeller sequence that assembles into either an eight- or a nine-bladed symmetric propeller, depending on the number of sequence repeats. This supports the hypothesis that duplication and fusion of metamorphic sequences could have given rise to the different propeller symmetries found in nature.
+
+● Mylemans, B#., Noguchi, H., Deridder, E., Lescrinier, E., Tame, J.R.H. and Voet, A.R.D.# (2020), Influence of circular permutations on the structure and stability of a six‐fold circular symmetric designer protein. Protein Science https://onlinelibrary.wiley.com/doi/abs/10.1002/pro.3961
+This work describes how circular permutation of the N- and C-termini in a designed β-propeller affects thermal stability, folding kinetics and structural flexibility. Natural β-propellers place their termini at two of the three possible positions within the repeat unit, leaving the third largely unused. Because our designed propeller is symmetric, moving the termini isolates the effect of their position from any other sequence change. We find that one of the two naturally occurring positions yields a protein that is both more stable and faster folding.
+
+
+Other Publications:
+
+● Korona, B., Mylemans, B., Acevedo-Jake, A.M., Huang, D.T., Edwards, T.A., Wilson, A.J.#, Woolfson, D.N.#, Itzhaki, L.S.#, (2025) Coiled-coil scaffolds for Targeted Protein Degradation, BioRxiv, https://doi.org/10.64898/2025.12.22.695764
+● Spain, F., Gimenez, D., Acevedo-Jake, A.M., Mylemans, B., Brooks, N.J., Korona, B., Huang, D.T., Edwards, T.A., Leney, A.C., Itzhaki, L., Woolfson, D.N., Wilson, A.J.# (2026) De Novo Grafted Coiled-coil Peptides as p53/hDM2 Inhibitors, RSC Chem. Biol., https://doi.org/10.1039/d6cb00063k
+● Acevedo-Jake, Amanda A. M., Mylemans, B., Kay, D.F., Zhang, P., Korona, B., Rhys, G.G., Leney, A.C., Huang, D.T., Edwards, T.A., Itzhaki, L.S.#, Woolfson, D.N.#, Wilson, A.J.# (2025) Grafted coiled-coil peptides as multivalent scaffolds for protein recognition, ACS chemical biology, 20 (6) 1309-1318 https://pmc.ncbi.nlm.nih.gov/articles/PMC12186253/
+● Delafontaine, S., Iannuzzo, A., Bigley, T.M., Mylemans, B., Rana, R., Baatsen, P., Poli, M.C., Rymen, D., Jansen, K., Mekahli, D., Casteels, I., Cassiman, C. Philippe Demaerel, P. Lepelley, A., Frémond, M. Schrijvers, R., Bossuyt, X., Vints, K., Huybrechts, W., Tacine, R.,  Willekens, K., Corveleyn, A., Boeckx, B., Baggio, M., Ehlers, L., Munck, S., Lambrechts, D., Voet, A.R.D., Moens, L., Bucciol, G., Cooper, M.A., Davis, C.A., Delon, J. and Meyts, I.# (2024) Heterozygous mutations in the C-terminal domain of COPA underlie a complex autoinﬂammatory syndrome. The Journal of Clinical Investigation. 134 (4) https://www.jci.org/articles/view/163604
+● Smith, A. J., Naudin, E.A., Edgell, C.L., Baker E.G., Mylemans, B., FitzPatrick, L., Herman, A., Rice, H.M., Andrews, D.M., Tigue, N., Woolfson D.N.# and Savery, N.J.# (2023) Design and Selection of Heterodimerizing Helical Hairpins for Synthetic Biology, ACS Synthetic Biology 12 (6) 1845-1858 https://pmc.ncbi.nlm.nih.gov/articles/PMC10278171/
+● Naudin, E.A., Albanese, K.I., Smith, A.J., Mylemans, B., Baker, E.G., Weiner O.D., Andrews, D.M., Tigue, N., Savery, N.J.# and Woolfson D.N.# (2022) From peptides to proteins: coiled-coil tetramers to single-chain 4-helix bundles, Chemical Science, 2022,13, 11330-11340 https://pubs.rsc.org/sc/article-abstract/13/38/11330/786669
+● Mylemans, B., Voet, A.R.D. and Tame, J.R.H.# (2021) The Taming of the Screw: the natural and artificial development of β-propeller proteins. Current Opinion in Structural Biology 68, 48-54 https://www.sciencedirect.com/science/article/pii/S0959440X20302128
+● Mylemans, B., Lee X.Y., Laier, I.  Helsen, C. and Voet A.R.D.# (2021) Structure and stability of the designer protein WRAP-T and its permutation, Scientific Reports 11 (1), 18867 https://www.nature.com/articles/s41598-021-98391-0
+● Mylemans, B., Killian, T., Vandebroek, L., Van Meervelt, L., Tame, J. R. H., Parac-Vogt, T. N. and Voet, A. R. D.# (2021). Crystal structures of Scone: pseudosymmetric folding of a symmetric designer protein, Acta Cryst. D 77, 933-942. https://journals.iucr.org/paper?s2059798321005787
+● Noguchi H., Addy C., Simoncini D., Mylemans B., Wouters., S Van Meervelt L., Schiex T., Zhang K., Tame J.R.H.#, and Voet A.R.D.# (2019). Computational design of symmetrical 8-bladed beta-propeller proteins. IUCrJ https://journals.iucr.org/m/issues/2019/01/00/jt5028/index.html
+● Noguchi, H., Mylemans, B., De Zitter, E., Van Meervelt, L., Tame, J.R.H., and Voet, A.R.D.#, (2018). Design of tryptophan-containing mutants of the symmetrical Pizza protein for biophysical studies. Biochemical and Biophysical Research Communications, 497(4), 1038-1042. https://doi.org/10.1016/j.bbrc.2018.02.168
+● Vrancken J.*, Wouters S.*, Mylemans B.*, Noguchi H., Tame J.R.H., and Voet A. R. D.# (2017). Design of synthetic symmetrical proteins. Synthetic Biology, 97-114 (book chapter). https://doi.org/10.1039/9781782622789-00097
+      </script>
+    </section>
+
+    <!-- ================= PDB STRUCTURES =================
+         List your PDB IDs between the two lines below, one per line:
+             PDB ID | optional note | optional topic tags
+         e.g.
+             8ABC | Designed binder bound to its target | theme1
+             7XYZ | | theme2 theme3
+             6DEF
+         Topic tags match the research cards (theme1, theme2, theme3).
+         Without tags, the topic is guessed from the note and the PDB title
+         (same keywords as the publications); anything unmatched goes under "Other".
+         Title, method, resolution and year load automatically from the RCSB PDB,
+         and the cards are grouped under their release year on a timeline. -->
+    
+    <section id="structures">
+      <h2 class="sans">Published Structures</h2>
+      <!-- Filter buttons: data-pdb-filter must match a tag. Rename labels freely. -->
+      <div class="filters sans" id="pdb-filters" role="group" aria-label="Filter structures">
+        <button type="button" data-pdb-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-pdb-filter="theme1" aria-pressed="false">Protein Degrader Design</button>
+        <button type="button" data-pdb-filter="theme2" aria-pressed="false">Coiled-Coil Design</button>
+        <button type="button" data-pdb-filter="theme3" aria-pressed="false">&beta;-fold Design</button>
+        <button type="button" data-pdb-filter="other" aria-pressed="false">Other</button>
+      </div>
+      <p class="pub-meta sans"><span id="pdb-count"></span> deposited in the <a href="https://www.rcsb.org/">Protein Data Bank</a></p>
+      <div id="pdb-grid"></div>
+      <script type="text/plain" id="pdb-source">
+        9TLL | | theme1
+        9TLM | | theme1
+        9TLN | | theme1
+        9TLO | | theme1
+        9TLP | | theme1
+        9TLQ | | theme1
+        9TLR | | theme1
+        9TLS | | theme1
+        9TLT | | theme1
+        9TLU | | theme1
+        9TLV | | theme1
+        9TLW | | theme1
+        8BCS | | theme2
+        8BCT | | theme2
+        8A3G | | theme2
+        8A3I | | theme2
+        8A3J | | theme2
+        8A3K | | theme2
+        7BID | | theme3
+        7BIE | | theme3
+        7BIF | | theme3
+        7BIG | | theme3
+        7AX0 | | theme3
+        7AWY | | theme3
+        7AWZ | | theme3
+        7AX2 | | theme3
+        6TJB | | theme3
+        6TJC | | theme3
+        6TJD | | theme3
+        6TJE | | theme3
+        6TJF | | theme3
+        6TJG | | theme3
+        6TJH | | theme3
+        6TJI | | theme3
+        6I37 | | theme3
+        6I38 | | theme3
+        6I39 | | theme3
+        6I3A | | theme3
+        6I3B | | theme3
+      </script>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <h2 class="sans">Experience</h2>
+      <div class="entry">
+        <div class="when sans">2025 – present</div>
+        <div><h3>Post Doctoral Researcher</h3><div class="where">NNF Center for Protein Design, University of Copenhagen · Copenhagen, Denmark</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2021 – 2025</div>
+        <div><h3>Post Doctoral Researcher</h3><div class="where">Department of Chemistry, University of Bristol · Bristol, United Kingdom</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2017 – 2021</div>
+        <div><h3>PhD Student</h3><div class="where">Department of Chemistry, KU Leuven · Leuven, Belgium</div></div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <h2 class="sans">Education</h2>
+      <div class="entry">
+        <div class="when sans">2017 – 2021</div>
+        <div><h3>PhD in Biochemistry and Biotechnology</h3><div class="where">KU Leuven · Leuven, Belgium</div><p><em>Computational design of symmetric proteins: rounding up the evolution of the β-propeller proteins’
+</em></p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2015 – 2017</div>
+        <div><h3>Master of Biophysics, Biochemistry and Biotechnology</h3><div class="where">KU Leuven · Leuven, Belgium</div><p><em>Biophysical characterization of circular permutants of the symmetrical Pizza protein</em></p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2012 – 2015</div>
+        <div><h3>Bachelor of Physics</h3><div class="where">KU Leuven · Leuven, Belgium</div>
+        </div>
+      </div>
+    </section>
+
+
+
+      <!-- ================= TALKS & AWARDS ================= -->
+    <section id="talks">
+      <h2 class="sans">Talks &amp; Awards</h2>
+      <div class="entry">
+        <div class="when sans">2026</div>
+        <div><h3>Invited talk: De Novo designed bifunctional proteins for targeted protein degradation </h3><div class="where">De novo Design of Modulators and Effectors of PPIs Symposium · San Francisco, United States of America</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2025</div>
+        <div><h3> Selected talk: De Novo designed bifunctional proteins for targeted protein degradation </h3><div class="where">ISBUC Annual Meeting · Copenhagen, Denmark</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2024</div>
+        <div><h3>Selected talk: De Novo design of bifunctional proteins for targeted protein degradation</h3><div class="where">Linderstrøm-Lang Centre Symposium · Copenhagen, Denmark</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2021</div>
+        <div><h3>Selected talk: Computational design of symmetric 8- and 9-bladed &beta;-propellers</h3><div class="where"> International Union of Crystallography Conference · Prague, Czech Republic</div></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2021</div>
+        <div><h3> Best Flash Talk: Crystal structures of Scone</h3><div class="where"> Belgian Crystallography Symposium · Belgium</div></div>
+      </div>            
+    </section>
+
+    <!-- ================= GRANTS ================= -->
+    <section id="grants">
+      <h2 class="sans">Fellowships &amp; Grants</h2>
+      <div class="entry">
+        <div class="when sans">2023</div>
+        <div><h3>CuPiD Network, Research exchange</h3><div class="where">  Leipzig, Germany</div><p>Funding for a two-week research visit to the Schoeder lab.</p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2017</div>
+        <div><h3>FWO Aspirant</h3><div class="where">  Leuven, Belgium</div><p>Fully funded PhD fellowship</p></div>
+      </div>
+
+    </section>
+
+    <!-- ================= TEACHING ================= -->
+    <section id="teaching">
+      <h2 class="sans">Teaching</h2>
+      <div class="entry">
+        <div class="when sans">2027</div>
+        <div><h3>Advanced Methods in Protein Design</h3><div class="where">PhD's students · University of Copenhagen, Denmark</div><p>I will teach a four-hour class on protein–protein and protein–ligand binder design as part of a PhD course organised by the Novo Nordisk Foundation Center for Protein Design.</p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2026</div>
+        <div><h3>Protein design primer</h3><div class="where">PhD's students · University of Copenhagen, Denmark</div><p>I contributed to the teaching of a PhD course organised by the Novo Nordisk Foundation Center for Protein Design. I served as a teaching assistant for several of the classes, supporting students through their assignments, and led three sessions of my own: one on protein structure visualisation, one on model building in Coot, and one on computational protein design. </p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2023 – 2026</div>
+        <div><h3>Seminar ‘Protein Design’</h3><div class="where">Bachelor's students · KU Leuven, Belgium</div><p>During my postdoc at the University of Bristol, I gave an annual 30-minute guest seminar on protein design and my own research, as part of the bioinformatics course for third-year undergraduates at KU Leuven.</p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2019 – 2020</div>
+        <div><h3>Lab practica ‘Organic chemistry’ </h3><div class="where">Bachelor's students · KU Leuven, Belgium</div><p>As a teaching assistant, I helped supervise undergraduate laboratory practicals and marked the associated pre-lab assessments.</p></div>
+      </div>      
+      <div class="entry">
+        <div class="when sans">2018 – 2020</div>
+        <div><h3>Exercise sessions ‘Molecular Architecture’</h3><div class="where">Bachelor's students · KU Leuven, Belgium</div><p>As a teaching assistant, I led students through exercise sets designed by the course coordinator, introducing them over eight sessions to the mathematical and physical foundations of X-ray crystallography.</p></div>
+      </div>
+      <div class="entry">
+        <div class="when sans">2018</div>
+        <div><h3>Exercise sessions ‘Bioinformatics’ </h3><div class="where">Bachelor's students · KU Leuven, Belgium</div><p>As a teaching assistant, I led students through four exercise sessions, designed by the course coordinator with input from the teaching assistants.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SUPERVISION =================
+         Replace each "0" with the number of students you supervised. -->
+    <section id="supervision">
+      <h2 class="sans">Supervision</h2>
+      <div class="stats">
+        <div class="stat"><span class="stat-num">1</span><span class="stat-label sans">PhD student</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label sans">Master's students</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label sans">Bachelor's students</span></div>
+      </div>
+    </section>
+
+    <footer class="sans">© <span id="y"></span> Bram Mylemans · Last updated December 2026</footer>
+  </main>
+</div>
+
+<!-- ================= SCRIPT (no need to edit) ================= -->
+<script>
+(function () {
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+
+  // --- Country flags: added after country names in location lines (.where) ---
+  // To add a country: add its name (and any alternative spellings) with an SVG below.
+  (function addFlags() {
+    function tri(a, b, c, vertical) {   // simple three-band flag
+      return vertical
+        ? '<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="' + a + '"/><rect x="1" width="1" height="2" fill="' + b + '"/><rect x="2" width="1" height="2" fill="' + c + '"/></svg>'
+        : '<svg viewBox="0 0 3 2"><rect width="3" height=".67" fill="' + a + '"/><rect y=".67" width="3" height=".67" fill="' + b + '"/><rect y="1.33" width="3" height=".67" fill="' + c + '"/></svg>';
+    }
+    var usStripes = '';
+    for (var i = 1; i < 13; i += 2) usStripes += '<rect y="' + (i * 10 / 13) + '" width="19" height="' + (10 / 13) + '" fill="#fff"/>';
+    var F = {
+      DK: '<svg viewBox="0 0 37 28"><rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg>',
+      SE: '<svg viewBox="0 0 16 10"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg>',
+      GB: '<svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>',
+      US: '<svg viewBox="0 0 19 10"><rect width="19" height="10" fill="#b22234"/>' + usStripes + '<rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>',
+      CZ: '<svg viewBox="0 0 3 2"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="1" fill="#d7141a"/><path d="M0,0L1.5,1L0,2z" fill="#11457e"/></svg>',
+      JP: '<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/></svg>',
+      CH: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg>',
+      BE: tri('#000', '#fdda24', '#ef3340', true),
+      FR: tri('#0055a4', '#fff', '#ef4135', true),
+      IT: tri('#009246', '#fff', '#ce2b37', true),
+      IE: tri('#169b62', '#fff', '#ff883e', true),
+      DE: tri('#000', '#dd0000', '#ffce00', false),
+      NL: tri('#ae1c28', '#fff', '#21468b', false),
+      AT: tri('#ed2939', '#fff', '#ed2939', false)
+    };
+    var NAMES = {
+      'Denmark': 'DK', 'Sweden': 'SE', 'United Kingdom': 'GB', 'UK': 'GB',
+      'United States of America': 'US', 'United States': 'US', 'USA': 'US',
+      'Czech Republic': 'CZ', 'Czechia': 'CZ', 'Japan': 'JP', 'Switzerland': 'CH',
+      'Belgium': 'BE', 'France': 'FR', 'Italy': 'IT', 'Ireland': 'IE',
+      'Germany': 'DE', 'Netherlands': 'NL', 'Austria': 'AT'
+    };
+    var keys = Object.keys(NAMES).sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp('\\b(' + keys.join('|') + ')\\b', 'g');
+    document.querySelectorAll('.where').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var text = node.nodeValue; re.lastIndex = 0;
+        if (!re.test(text)) return;
+        var frag = document.createDocumentFragment(), last = 0, m; re.lastIndex = 0;
+        while ((m = re.exec(text))) {
+          frag.appendChild(document.createTextNode(text.slice(last, m.index + m[0].length)));
+          var f = document.createElement('span');
+          f.className = 'flag'; f.title = m[0]; f.setAttribute('role', 'img'); f.setAttribute('aria-label', m[0] + ' flag');
+          f.innerHTML = F[NAMES[m[0]]];
+          frag.appendChild(f);
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+  })();
+
+  // --- Colour research cards by their topic (from the Related papers link) ---
+  document.querySelectorAll('.card').forEach(function (c) {
+    var l = c.querySelector('a[data-filter]'); if (l) c.dataset.theme = l.dataset.filter;
+  });
+
+  // --- Build publication entries from the pasted plain-text list ---
+  var ME = 'Mylemans';   // your surname, used to bold your name and detect first/corresponding author
+  var THEMES = {         // research-card tags, matched against each citation + summary
+    theme1: /degrad|PROTAC|\bE3\b|hDM2|ubiquitin/i,
+    theme2: /coiled|helical|helix|hairpin/i,
+    theme3: /propeller|Pizza|Scone|WRAP-T|symmetric/i
+  };
+  (function buildFromText() {
+    var src = document.getElementById('pub-source');
+    var out = document.getElementById('pub-list');
+    if (!src) return;
+    function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    var meRe = new RegExp(ME + ',?\\s*(?:[A-Z]\\.?\\s*)+[*#]*\\.?\\s*[*#]*');
+    var items = [], cur = null, selected = false;
+    src.textContent.split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      if (/selected publications?/i.test(line) && line.length < 40) { selected = true; return; }
+      if (/other publications?/i.test(line) && line.length < 40) { selected = false; return; }
+      var m = line.match(/^(?:●|•|-|\*(?=\s))\s*(.*)$/);
+      if (m) { cur = { cite: m[1], summary: [], selected: selected }; items.push(cur); }
+      else if (cur) { cur.summary.push(line); }
+    });
+    items.forEach(function (it) {
+      var cite = it.cite, tags = [];
+      if (it.selected) tags.push('selected');
+      var meMatch = cite.match(meRe);
+      if (meMatch) {
+        if (cite.indexOf(meMatch[0]) === 0 || meMatch[0].indexOf('*') > -1) tags.push('first');
+        if (meMatch[0].indexOf('#') > -1) tags.push('corresponding');
+      }
+      if (/biorxiv|in review/i.test(cite)) tags.push('preprint');
+      var all = cite + ' ' + it.summary.join(' ');
+      var themed = false;
+      Object.keys(THEMES).forEach(function (k) { if (THEMES[k].test(all)) { tags.push(k); themed = true; } });
+      if (!themed) tags.push('other');
+
+      var url = (cite.match(/https?:\/\/\S+/) || [])[0];
+      if (url) { url = url.replace(/[.,;]+$/, ''); cite = cite.replace(/,?\s*https?:\/\/\S+/, ''); }
+      var yr = cite.match(/\((\d{4})\)/);
+      var html;
+      if (yr) {
+        var authors = cite.slice(0, yr.index).trim().replace(/[,.]\s*$/, '');
+        var rest = cite.slice(yr.index + yr[0].length).replace(/^[\s.,]+/, '');
+        var tv = rest.match(/^(.+?)[.,]\s+(?=[A-Z])(.*)$/);
+        var title = tv ? tv[1] : rest, venue = tv ? tv[2] : '';
+        var a = esc(authors).replace(meRe, function (x) { return '<b>' + esc(x) + '</b>'; });
+        var t = url ? '<a class="title" href="' + esc(url) + '">' + esc(title) + '</a>'
+                    : '<span class="title">' + esc(title) + '</span>';
+        html = t + '<div class="authors">' + a + '</div>' +
+               (venue ? '<div class="venue">' + esc(venue.replace(/[.\s]+$/, '')) + '</div>' : '');
+      } else {
+        html = '<span class="title">' + esc(cite) + '</span>';
+      }
+      if (it.summary.length) html += '<p class="summary">' + esc(it.summary.join(' ')) + '</p>';
+      var art = document.createElement('article');
+      art.className = 'pub';
+      art.dataset.year = yr ? yr[1] : '';
+      art.dataset.tags = tags.join(' ');
+      art.innerHTML = html;
+      out.appendChild(art);
+    });
+  })();
+
+  // --- Group publications by year, newest first, with timeline markers ---
+  var list = document.getElementById('pub-list');
+  var pubs = Array.prototype.slice.call(list.querySelectorAll('.pub'));
+  var labels = { selected: 'Selected', preprint: 'Preprint' };   // tags shown as badges
+  var byYear = {};
+  pubs.forEach(function (p) {
+    var y = p.dataset.year || 'Other';
+    (byYear[y] = byYear[y] || []).push(p);
+    var tags = (p.dataset.tags || '').split(/\s+/);
+    var badges = tags.filter(function (t) { return labels[t]; });
+    if (badges.length) {
+      var span = document.createElement('span');
+      span.className = 'tags sans';
+      badges.forEach(function (t) {
+        var b = document.createElement('span');
+        b.className = 'tag ' + t; b.textContent = labels[t]; span.appendChild(b);
+      });
+      p.querySelector('.title').insertAdjacentElement('afterend', span);
+    }
+  });
+  var topicNames = {};
+  document.querySelectorAll('#pub-topics button[data-topic]').forEach(function (b) { topicNames[b.dataset.topic] = b.textContent.trim(); });
+  pubs.forEach(function (p) {
+    var themes = (p.dataset.tags || '').split(/\s+/).filter(function (t) { return /^theme\d$|^other$/.test(t); });
+    if (!themes.length) return;
+    var dots = document.createElement('span');
+    dots.className = 'topic-dots';
+    themes.forEach(function (t) {
+      var d = document.createElement('span');
+      d.className = 'topic-dot'; d.dataset.theme = t; d.title = topicNames[t] || t;
+      dots.appendChild(d);
+    });
+    p.querySelector('.title').insertAdjacentElement('afterend', dots);
+  });
+  list.innerHTML = '';
+  Object.keys(byYear).sort(function (a, b) { return (parseInt(b) || 0) - (parseInt(a) || 0); })
+    .forEach(function (y) {
+      var g = document.createElement('div');
+      g.className = 'year-group';
+      g.innerHTML = '<div class="year-label sans">' + y + '</div>';
+      byYear[y].forEach(function (p) { g.appendChild(p); });
+      list.appendChild(g);
+    });
+
+  // --- Filters: type row x topic row ---
+  var buttons = document.querySelectorAll('#pub-filters button');
+  var topicButtons = document.querySelectorAll('#pub-topics button');
+  var count = document.getElementById('pub-count');
+  var typeF = 'all', topicF = 'all';
+  function hasTag(p, t) { return t === 'all' || (' ' + (p.dataset.tags || '') + ' ').indexOf(' ' + t + ' ') > -1; }
+  function applyFilter(type, topic) {
+    if (type !== undefined) typeF = type;
+    if (topic !== undefined) topicF = topic;
+    var shown = 0, topicCounts = {};
+    pubs.forEach(function (p) {
+      (p.dataset.tags || '').split(' ').forEach(function (t) { topicCounts[t] = 1; });
+      var ok = hasTag(p, typeF) && hasTag(p, topicF);
+      p.hidden = !ok; if (ok) shown++;
+    });
+    list.querySelectorAll('.year-group').forEach(function (g) {
+      g.hidden = !g.querySelector('.pub:not([hidden])');
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === typeF); });
+    topicButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.topic === topicF);
+      b.hidden = b.dataset.topic !== 'all' && !topicCounts[b.dataset.topic];   // hide unused topics
+    });
+    count.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.dataset.filter); }); });
+  topicButtons.forEach(function (b) { b.addEventListener('click', function () { applyFilter(undefined, b.dataset.topic); }); });
+  // "Related papers" links on research cards: set the topic, reset the type
+  document.querySelectorAll('.card a[data-filter]').forEach(function (a) {
+    a.addEventListener('click', function () { applyFilter('all', a.dataset.filter); });
+  });
+  applyFilter('all', 'all');
+
+
+  // --- PDB structures: build cards from the ID list, details from RCSB ---
+  (function buildPDB() {
+    var src = document.getElementById('pdb-source');
+    var grid = document.getElementById('pdb-grid');
+    if (!src || !grid) return;
+    var themeKeys = Object.keys(THEMES);
+    var entries = src.textContent.split(/\r?\n/).map(function (l) { return l.trim(); })
+      .filter(function (l) { return /^[0-9][A-Za-z0-9]{3}\b/.test(l); })
+      .map(function (l) {
+        var parts = l.split('|');
+        return { id: parts[0].trim().toUpperCase().slice(0, 4),
+                 note: (parts[1] || '').trim(),
+                 tags: (parts[2] || '').trim().split(/\s+/).filter(Boolean) };
+      });
+    var pdbButtons = document.querySelectorAll('#pdb-filters button');
+    var cardLinks = document.querySelectorAll('.card a[data-pdb-filter]');
+    if (!entries.length) {
+      document.getElementById('structures').hidden = true;
+      var nl = document.querySelector('aside nav a[href="#structures"]'); if (nl) nl.hidden = true;
+      cardLinks.forEach(function (l) { l.hidden = true; });
+      return;
+    }
+    function esc(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // topic tags: explicit tags win; otherwise guess from note + title; else "other"
+    function tagCard(card, e, title) {
+      var tags = e.tags.slice();
+      if (!tags.length) {
+        var text = e.note + ' ' + (title || '');
+        themeKeys.forEach(function (k) { if (THEMES[k].test(text)) tags.push(k); });
+      }
+      if (!tags.some(function (t) { return t !== 'other'; })) tags = ['other'];
+      card.dataset.tags = tags.join(' ');
+      card.dataset.theme = tags[0];
+    }
+
+    var allCards = [];
+    var regroupTimer = null;
+    function regroup() {           // build year groups, newest first; unknown year last
+      var byYear = {};
+      allCards.forEach(function (c) { var y = c.dataset.year || ''; (byYear[y] = byYear[y] || []).push(c); });
+      grid.innerHTML = '';
+      Object.keys(byYear).sort(function (a, b) {
+        if (!a) return 1; if (!b) return -1; return b - a;
+      }).forEach(function (y) {
+        var g = document.createElement('div');
+        g.className = 'year-group';
+        g.innerHTML = '<div class="year-label sans">' + (y || '—') + '</div>';
+        var inner = document.createElement('div');
+        inner.className = 'pdb-grid';
+        byYear[y].forEach(function (c) { inner.appendChild(c); });
+        g.appendChild(inner);
+        grid.appendChild(g);
+      });
+      applyPdbFilter(current);
+    }
+    function scheduleRegroup() { clearTimeout(regroupTimer); regroupTimer = setTimeout(regroup, 60); }
+
+    var current = 'all';
+    function applyPdbFilter(f) {
+      current = f;
+      var cards = allCards, shown = 0, counts = {};
+      cards.forEach(function (c) {
+        var tags = (c.dataset.tags || '').split(' ');
+        tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+        var ok = f === 'all' || tags.indexOf(f) > -1;
+        c.hidden = !ok; if (ok) shown++;
+      });
+      pdbButtons.forEach(function (btn) {
+        var k = btn.dataset.pdbFilter;
+        btn.setAttribute('aria-pressed', k === f);
+        btn.hidden = k !== 'all' && !counts[k] && k !== f;   // hide topics with no structures
+      });
+      grid.querySelectorAll('.year-group').forEach(function (g) {
+        g.hidden = !g.querySelector('.pdb-card:not([hidden])');
+      });
+      cardLinks.forEach(function (l) { l.hidden = !counts[l.dataset.pdbFilter]; });
+      document.getElementById('pdb-count').textContent = shown + (shown === 1 ? ' structure' : ' structures');
+    }
+    pdbButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { applyPdbFilter(btn.dataset.pdbFilter); });
+    });
+    cardLinks.forEach(function (l) {
+      l.addEventListener('click', function () { applyPdbFilter(l.dataset.pdbFilter); });
+    });
+
+    entries.forEach(function (e) {
+      var id = e.id, lc = id.toLowerCase();
+      var a = document.createElement('a');
+      a.className = 'pdb-card sans';
+      a.href = 'https://www.rcsb.org/structure/' + id;
+      a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML =
+        '<div class="pdb-body"><div class="pdb-id">' + id + '</div>' +
+        '<div class="pdb-title">' + (e.note ? '' : 'View on RCSB PDB') + '</div>' +
+        (e.note ? '<div class="pdb-note">' + esc(e.note) + '</div>' : '') +
+        '<div class="pdb-meta"></div></div>';
+      tagCard(a, e, '');
+      allCards.push(a);
+      // title, method, resolution, year
+      if (window.fetch) fetch('https://data.rcsb.org/rest/v1/core/entry/' + id)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          var title = d.struct && d.struct.title;
+          var method = d.exptl && d.exptl[0] && d.exptl[0].method;
+          var res = d.rcsb_entry_info && d.rcsb_entry_info.resolution_combined && d.rcsb_entry_info.resolution_combined[0];
+          var date = d.rcsb_accession_info && d.rcsb_accession_info.initial_release_date;
+          if (title) { var t = title.charAt(0) + title.slice(1).toLowerCase();
+            a.querySelector('.pdb-title').textContent = t; a.title = id + ' — ' + t; }
+          var meta = [];
+          if (method) meta.push(method.replace('X-RAY DIFFRACTION', 'X-ray').replace('ELECTRON MICROSCOPY', 'Cryo-EM')
+                                      .replace('SOLUTION NMR', 'NMR'));
+          if (res) meta.push(res.toFixed(2) + ' Å');
+          if (date) a.dataset.year = date.slice(0, 4);
+          a.querySelector('.pdb-meta').textContent = meta.join(' · ');
+          tagCard(a, e, title);   // re-guess topic now the title is known
+          scheduleRegroup();
+        })
+        .catch(function () {});
+    });
+    regroup();
+  })();
+
+  // --- Sidebar links: scroll to the section (works even if plain anchors are blocked) ---
+  document.querySelectorAll('aside nav a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  // --- Highlight the current section in the sidebar ---
+  var navLinks = document.querySelectorAll('aside nav a');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
